@@ -1,50 +1,40 @@
 # Frappe Chat
 
-Multi-user chat application with Frappe backend and Flutter client.
+A multi-user direct-messaging prototype with a Flutter client and a Frappe custom application backend.
 
-## Demo Video
+## Implemented workflows
 
-[📹 Watch Demo Video](https://github.com/suman1406/Flutter-Multi-User-Chat-as-a-Frappe-Custom-App/releases/download/v1.0/Frappe_chat.mp4)
+- Frappe token-based authentication and user signup/login.
+- Direct chat creation/discovery, participant validation, persistent messages and read status.
+- Adaptive polling for message refresh and route-level rate limiting.
+- Flutter screens for authentication, chat listing, starting a conversation and messaging.
 
-## Features
+## Code map
 
-- Token-based authentication via Frappe
-- Real-time messaging (adaptive polling)
-- Rate limiting on all endpoints
-- One-on-one chats
-- Message persistence
+| Path | Responsibility |
+| --- | --- |
+| `frappe_chat/frappe_chat/api.py` | Frappe endpoints and chat/user operations |
+| `frappe_chat/frappe_chat/chat/doctype/` | Chat, message and participant DocTypes |
+| `frappe_chat/frappe_chat/rate_limiter.py` | Rate-limit logic |
+| `flutter_chat/lib/services/` | Flutter authentication, HTTP chat and polling logic |
+| `flutter_chat/lib/screens/` | Client UI |
+| `docs/` | Architecture and setup guides |
 
-## Quick Start
+## Local development
 
-```bash
-docker-compose up -d
-```
-
-Backend available at http://localhost:8000
-
-**Test Users:**
-- `user1@turium.ai` / `Turium!2026`
-- `user2@turium.ai` / `Turium!2026`
-
-## Flutter Client
+Use the provided Docker Compose configuration and the setup guide to prepare a dedicated development Frappe site.
 
 ```bash
+docker compose up -d
 cd flutter_chat
 flutter pub get
-flutter run -d chrome --web-browser-flag "--disable-web-security"
+flutter run
 ```
 
-## Project Structure
+Configure the Flutter API endpoint in `flutter_chat/lib/config/app_config.dart` for the running development site. For browser development, configure a proper local CORS origin rather than disabling browser security. Create your own synthetic test users. Never reuse demonstration passwords outside a disposable local environment.
 
-```
-├── frappe_chat/      # Frappe custom app
-├── flutter_chat/     # Flutter client
-├── docs/             # Documentation
-├── images/           # Architecture diagrams
-└── videos/           # Demo video
-```
+- [Architecture](docs/ARCHITECTURE.md)
+- [Setup](docs/SETUP.md)
+- [Demo video](https://github.com/suman1406/Flutter-Multi-User-Chat-as-a-Frappe-Custom-App/releases/download/v1.0/Frappe_chat.mp4)
 
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md) - System design and diagrams
-- [Setup Guide](docs/SETUP.md) - Installation instructions
+Not a verified production messaging service. Before deployment, review token handling, authorization, CORS, rate limiting and data retention. Do not commit real credentials or messages.
